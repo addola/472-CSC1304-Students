@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\usepackage{graphicx}
+
+\setmainlanguage{english}
+\setotherlanguage{arabic}
+
+% Uses Arial which is standard on most systems and supports Arabic.
+% If this doesn't work, try "Times New Roman" or "Segoe UI" on Windows.
+\newfontfamily\arabicfont[Script=Arabic]{Arial}
+
+\title{\textbf{FCFS Scheduling: Student Handout}}
+\author{Operating Systems Course}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction (مقدمة)}
+The First-Come, First-Served (FCFS) algorithm is the simplest scheduling policy. The CPU is allocated to processes in the order they arrive in the ready queue. This is a \textbf{non-preemptive} algorithm.
+
+\begin{center}
+\textarabic{خوارزمية "الوارد أولاً، يُخدم أولاً" هي أبسط طرق جدولة العمليات. يتم تخصيص المعالج للعملية التي تصل أولاً إلى طابور الجاهزية. هذه الخوارزمية غير قابلة للمقاطعة.}
+\end{center}
+
+\section{Process Data (بيانات العمليات)}
+The following table shows the Arrival Time (AT) and Burst Time (BT) for five processes.
+
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\textbf{Process} & \textbf{Arrival Time (AT)} & \textbf{Burst Time (BT)} \\ \midrule
+P1 & 2 & 2 \\
+P2 & 0 & 1 \\
+P3 & 2 & 3 \\
+P4 & 3 & 5 \\
+P5 & 4 & 4 \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Execution Timeline (مخطط التنفيذ)}
+The Gantt chart below illustrates the execution order and the \textbf{Idle Time}.
+
+\begin{itemize}
+    \item \textbf{0--1}: P2 executes (Arrived at 0).
+    \item \textbf{1--2}: \textbf{Idle Time (وقت خمول)}. 
+    \begin{itemize}
+        \item \textarabic{المعالج ينتظر لأن P2 انتهت عند 1، ولكن P1 و P3 لم يصلا حتى الدقيقة 2.}
+    \end{itemize}
+    \item \textbf{2--4}: P1 executes.
+    \item \textbf{4--7}: P3 executes.
+    \item \textbf{7--12}: P4 executes.
+    \item \textbf{12--16}: P5 executes.
+\end{itemize}
+
+\section{Calculations (الحسابات)}
+We use the following formulas to evaluate performance:
+
+\begin{enumerate}
+    \item \textbf{Turnaround Time (TAT) = CT - AT} \\
+    \textarabic{وقت الاستجابة الكلي (من الوصول حتى الانتهاء).}
+    
+    \item \textbf{Waiting Time (WT) = TAT - BT} \\
+    \textarabic{وقت الانتظار (الوقت الذي قضته العملية في الطابور).}
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Process} & \textbf{CT} & \textbf{AT} & \textbf{TAT} & \textbf{WT} & \textbf{RT} \\ \midrule
+P1 & 4 & 2 & 2 & 0 & 0 \\
+P2 & 1 & 0 & 1 & 0 & 0 \\
+P3 & 7 & 2 & 5 & 2 & 2 \\
+P4 & 12 & 3 & 9 & 4 & 4 \\
+P5 & 16 & 4 & 12 & 8 & 8 \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Averages (المتوسطات)}
+To find the metric for the whole system, we average the values ($n=5$).
+
+\begin{itemize}
+    \item \textbf{Average Turnaround Time:} $29 / 5 = 5.8$
+    \item \textbf{Average Waiting Time:} $14 / 5 = 2.8$
+\end{itemize}
+
+\end{document}

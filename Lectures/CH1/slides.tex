@@ -1,0 +1,441 @@
+\input{header.tex}
+\begin{document}
+
+% Title Slide
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% Slide 2
+\begin{frame}{Chapter 1: Introduction}
+    \begin{outline}
+        \1 What Operating Systems Do
+        \1 Operating System Types
+        \1 Computer-System Organization
+        \1 Computer-System Architecture
+        \1 Computer-System Operations
+        \1 Resource Management
+        \1 Virtualization
+        \1 Kernel Data Structures
+        \1 Free/Libre and Open-Source Operating Systems
+    \end{outline}
+\end{frame}
+
+% Slide 3
+\begin{frame}{Objectives}
+    \begin{outline}
+        \1 Describe the general organization of a computer system and the role of interrupts
+        \1 Describe the components in a modern, multiprocessor computer system
+        \1 Illustrate the transition from user mode to kernel mode
+        \1 Discuss how operating systems are used in various computing environments
+        \1 Provide examples of free and open-source operating systems
+    \end{outline}
+\end{frame}
+
+% Slide 4
+\begin{frame}{What is an Operating System?}
+    \begin{outline}
+        \1 A program that acts as an intermediary between a user of a computer and the computer hardware
+        \1 Operating system goals:
+            \2 Execute user programs and make solving user problems easier
+            \2 Make the computer system convenient to use
+            \2 Use the computer hardware in an efficient manner
+    \end{outline}
+\end{frame}
+
+% Slide 5
+\begin{frame}{Computer System Structure}
+    \begin{outline}
+        \1 Computer system can be divided into four components:
+            \2 Hardware -- provides basic computing resources
+                \3 CPU, memory, I/O devices
+            \2 Operating system
+                \3 Controls and coordinates use of hardware among various applications and users
+            \2 Application programs -- define the ways in which the system resources are used to solve the computing problems of the users
+                \3 Word processors, compilers, web browsers, database systems, video games
+            \2 Users
+                \3 People, machines, other computers
+    \end{outline}
+\end{frame}
+
+% Slide 6
+\begin{frame}{Abstract View of Components of Computer}
+    \begin{center}
+        % Placeholder for image
+        \textit{[Abstract View Diagram: Users -> Application Programs -> Operating System -> Hardware]}
+    \end{center}
+\end{frame}
+
+% Slide 7
+\begin{frame}{What Operating Systems Do}
+    \begin{outline}
+        \1 Depends on the point of view
+        \1 Users want convenience, ease of use and good performance
+            \2 Don't care about resource utilization
+        \1 But shared computer such as mainframe or minicomputer must keep all users happy
+        \1 Operating system is a resource allocator and control program making efficient use of HW and managing execution of user programs
+        \1 Users of dedicated systems such as workstations have dedicated resources but frequently use shared resources from servers
+        \1 Mobile devices like smartphones and tablets are resource poor, optimized for usability and battery life
+            \2 Mobile user interfaces such as touch screens, voice recognition
+        \1 Some computers have little or no user interface, such as embedded computers in devices and automobiles
+            \2 Run primarily without user intervention
+    \end{outline}
+\end{frame}
+
+% Slide 8
+\begin{frame}{Operating System Definition}
+    \begin{outline}
+        \1 No universally accepted definition
+        \1 ``Everything a vendor ships when you order an operating system'' is a good approximation
+            \2 But varies wildly
+        \1 ``The one program running at all times on the computer'' is the \textbf{kernel}, part of the operating system
+        \1 Everything else is either
+            \2 A system program (ships with the operating system, but not part of the kernel), or
+            \2 An application program, all programs not associated with the operating system
+        \1 Today's OSes for general purpose and mobile computing also include middleware -- a set of software frameworks that provide additional services to application developers such as databases, multimedia, graphics
+    \end{outline}
+\end{frame}
+
+% Slide 9
+\begin{frame}{Different Types of Operating System}
+    \begin{outline}
+        \1 Different types of OSs are designed to meet the needs of various computing environments.
+        \1 Linux is an operating system that can be configured and customized to function as various types of operating systems.
+        \1 \textbf{Batch Operating System (Batch OS)}
+            \2 Early type of operating system designed for executing a series of jobs.
+        \1 \textbf{Multiprogramming Operating System}
+            \2 Designed to allow multiple programs to run simultaneously by sharing system resources such as CPU.
+        \1 \textbf{Multitasking Operating System}
+            \2 CPU switches between multiple tasks so quickly that users can interact with each program while it is running.
+        \1 \textbf{Multiprocessing Operating System}
+            \2 Uses multiple CPUs (or cores) to perform tasks, allowing the system to run multiple processes at the same time.
+    \end{outline}
+\end{frame}
+
+% Slide 10
+\begin{frame}{Different Types of Operating System (Cont.)}
+    \begin{outline}
+        \1 \textbf{Real-Time Operating System (RTOS)}
+            \2 Designed to process and respond to inputs immediately, ensuring tasks are completed within a specific time frame.
+        \1 \textbf{Clustered Operating System}
+            \2 Manages multiple computers (nodes or cluster) working together as a single system.
+            \2 Typically, the computers located in the same physical location.
+        \1 \textbf{Distributed Operating System}
+            \2 Manages a network of independent computers and makes them work together as a single cohesive system in different physical locations.
+        \1 \textbf{Embedded Operating System}
+            \2 Designed to work on small machines like microcontrollers.
+        \1 \textbf{Mobile Operating System}
+            \2 Designed for mobile devices with touch interfaces, optimized for power consumption and mobile hardware.
+    \end{outline}
+\end{frame}
+
+% Slide 11
+\begin{frame}{Computer System Organization}
+    \begin{outline}
+        \1 Computer-system operation
+            \2 One or more CPUs, device controllers connect through common bus providing access to shared memory
+            \2 Concurrent execution of CPUs and devices competing for memory cycles
+    \end{outline}
+\end{frame}
+
+% Slide 12
+\begin{frame}{Computer-System Operation}
+    \begin{outline}
+        \1 Computer-System Operation is how a computer works, managing all its parts like the CPU, memory, and storage to run programs and perform tasks.
+        \1 It involves starting up, running programs, managing resources, and ensuring security and efficient operation.
+        \1 I/O devices and the CPU can execute concurrently
+        \1 Each device controller is in charge of a particular device type
+        \1 Each device controller has a local buffer
+        \1 Each device controller type has an operating system device driver to manage it
+        \1 CPU moves data from/to main memory to/from local buffers
+        \1 I/O is from the device to local buffer of controller
+        \1 Device controller informs CPU that it has finished its operation by causing an interrupt
+    \end{outline}
+\end{frame}
+
+% Slide 13
+\begin{frame}{Common Functions of Interrupts}
+    \begin{outline}
+        \1 Interrupt transfers control to the interrupt service routine generally, through the interrupt vector, which contains the addresses of all the service routines
+        \1 Interrupt architecture must save the address of the interrupted instruction
+        \1 A trap or exception is a software-generated interrupt caused either by an error or a user request
+        \1 An operating system is interrupt driven
+    \end{outline}
+\end{frame}
+
+% Slide 14
+\begin{frame}{Interrupts, Exceptions and Timers}
+    \begin{outline}
+        \1 Interrupts have two types: Hardware interrupt (Limited number) and Software interrupt (Unlimited number).
+        \1 \textbf{Hardware interrupt}: an electronic alerting signal sent to the processor from an external device (such as a keyboard, mouse, or network card).
+            \2 Also known as Interrupt Requests (IRQs). CPU can also generate hardware interrupts (E.g., Timer interrupts).
+        \1 \textbf{Software interrupt}: also called an exception. Exceptions can be broken into two sub-categories:
+            \2 \textbf{Aborts} -- things that prevent the interrupted code from continuing.
+                \3 When an interrupt or exception occurs, the current execution of the code is halted permanently.
+                \3 Indicate a major problem (e.g., division by zero, hardware failures).
+            \2 \textbf{Traps} -- things that don't prevent the interrupted code from continuing.
+                \3 Code execution is temporarily halted, but execution can resume after handling.
+                \3 Used for debugging, breakpoint / virtual memory management, etc.
+    \end{outline}
+\end{frame}
+
+% Slide 15
+\begin{frame}{How Interrupts are Handled}
+    \begin{outline}
+        \1 An interrupt request can come from an external device (like a keyboard or mouse) or from the CPU itself (like a timer interrupt).
+        \1 Determines which type of interrupt has occurred: polling, vectored interrupt system
+        \1 Interrupt Handling Process:
+            \2 1. Interrupt Request (IRQ)
+            \2 2. Acknowledge (CPU acknowledges and decides to handle it) and Save State
+            \2 3. Disable Further Interrupts (Temporary)
+            \2 4. Identify the Interrupt and Locate Interrupt Service Routines (ISR)
+            \2 5. Execute the ISR
+            \2 6. Restore State
+            \2 7. Re-enable Interrupts
+            \2 8. Resume Execution from the Saved State
+    \end{outline}
+\end{frame}
+
+% Slide 16
+\begin{frame}{I/O Structure}
+    \begin{outline}
+        \1 Two methods for handling I/O
+        \1 After I/O starts, control returns to user program only upon I/O completion
+            \2 Wait instruction idles the CPU until the next interrupt
+            \2 Wait loop (contention for memory access)
+            \2 At most one I/O request is outstanding at a time, no simultaneous I/O processing
+        \1 After I/O starts, control returns to user program without waiting for I/O completion
+            \2 System call – request to the OS to allow user to wait for I/O completion
+            \2 Device-status table contains entry for each I/O device indicating its type, address, and state
+            \2 OS indexes into I/O device table to determine device status and to modify table entry to include interrupt
+    \end{outline}
+\end{frame}
+
+% Slide 17
+\begin{frame}{How a Modern Computer Works}
+    \begin{outline}
+        \1 The CPU runs programs by fetching and executing instructions from memory.
+        \1 It moves data between its fast cache and memory.
+        \1 Devices like keyboards or hard drives can ask the CPU to do things (I/O requests) or tell the CPU when they need immediate attention (interrupts).
+        \1 Sometimes, devices can talk directly to memory (DMA), which helps the CPU do more work by offloading some tasks.
+        \1 Used for high-speed I/O devices able to transmit information at close to memory speeds
+        \1 Device controller transfers blocks of data from buffer storage directly to main memory without CPU intervention
+        \1 Only one interrupt is generated per block, rather than the one interrupt per byte
+    \end{outline}
+\end{frame}
+
+% Slide 18
+\begin{frame}{Operating-System Operations}
+    \begin{outline}
+        \1 Bootstrap program – simple code to initialize the system, load the kernel
+        \1 Kernel loads
+        \1 Starts system daemons (services provided outside of the kernel)
+        \1 Kernel interrupt driven (hardware and software)
+            \2 Hardware interrupt by one of the devices
+            \2 Software interrupt (exception or trap):
+                \3 Software error (e.g., division by zero)
+                \3 Request for operating system service – system call
+                \3 Other process problems include infinite loop, processes modifying each other or the operating system
+    \end{outline}
+\end{frame}
+
+% Slide 19
+\begin{frame}{Operating-System Operations (Cont.)}
+    \begin{outline}
+        \1 Dual-mode operation allows OS to protect itself and other system components
+            \2 User mode and kernel mode
+            \2 Mode bit provided by hardware
+                \3 Provides ability to distinguish when system is running user code or kernel code
+                \3 Some instructions designated as privileged, only executable in kernel mode
+                \3 System call changes mode to kernel, return from call resets it to user
+        \1 Increasingly CPUs support multi-mode operations
+            \2 i.e. virtual machine manager (VMM) mode for guest VMs
+    \end{outline}
+\end{frame}
+
+% Slide 20
+\begin{frame}{Transition from User to Kernel Mode}
+    \begin{outline}
+        \1 Timer to prevent infinite loop / process hogging resources
+            \2 Timer is set to interrupt the computer after some time period
+            \2 Keep a counter that is decremented by the physical clock
+            \2 Operating system set the counter (privileged instruction)
+            \2 When counter zero generate an interrupt
+            \2 Set up before scheduling process to regain control or terminate program that exceeds allotted time
+    \end{outline}
+\end{frame}
+
+% Slide 21
+\begin{frame}{Process Management}
+    \begin{outline}
+        \1 A process is a program in execution. It is a unit of work within the system. Program is a passive entity; process is an active entity.
+        \1 Process needs resources to accomplish its task
+            \2 CPU, memory, I/O, files
+            \2 Initialization data
+        \1 Process termination requires reclaim of any reusable resources
+        \1 Single-threaded process has one program counter specifying location of next instruction to execute
+            \2 Process executes instructions sequentially, one at a time, until completion
+        \1 Multi-threaded process has one program counter per thread
+        \1 Typically system has many processes, some user, some operating system running concurrently on one or more CPUs
+            \2 Concurrency by multiplexing the CPUs among the processes / threads
+    \end{outline}
+\end{frame}
+
+% Slide 22
+\begin{frame}{Process Management Activities}
+    \begin{outline}
+        \1 The operating system is responsible for the following activities in connection with process management:
+            \2 Creating and deleting both user and system processes
+            \2 Suspending and resuming processes
+            \2 Providing mechanisms for process synchronization
+            \2 Providing mechanisms for process communication
+            \2 Providing mechanisms for deadlock handling
+    \end{outline}
+\end{frame}
+
+% Slide 23
+\begin{frame}{Memory Management}
+    \begin{outline}
+        \1 To execute a program all (or part) of the instructions must be in memory
+        \1 All (or part) of the data that is needed by the program must be in memory
+        \1 Memory management determines what is in memory and when
+            \2 Optimizing CPU utilization and computer response to users
+        \1 Memory management activities
+            \2 Keeping track of which parts of memory are currently being used and by whom
+            \2 Deciding which processes (or parts thereof) and data to move into and out of memory
+            \2 Allocating and deallocating memory space as needed
+    \end{outline}
+\end{frame}
+
+% Slide 24
+\begin{frame}{File-System Management}
+    \begin{outline}
+        \1 OS provides uniform, logical view of information storage
+            \2 Abstracts physical properties to logical storage unit - file
+            \2 Each medium is controlled by device (i.e., disk drive, tape drive)
+            \2 Varying properties include access speed, capacity, data transfer rate, access method (sequential or random)
+        \1 File-System management
+            \2 Files usually organized into directories
+            \2 Access control on most systems to determine who can access what
+        \1 OS activities include
+            \2 Creating and deleting files and directories
+            \2 Primitives to manipulate files and directories
+            \2 Mapping files onto secondary storage
+            \2 Backup files onto stable (non-volatile) storage media
+    \end{outline}
+\end{frame}
+
+% Slide 25
+\begin{frame}{Mass-Storage Management}
+    \begin{outline}
+        \1 Usually disks are used to store data that does not fit in main memory or data that must be kept for a ``long'' period of time
+        \1 Proper management is of central importance
+        \1 Entire speed of computer operation hinges on disk subsystem and its algorithms
+        \1 OS activities
+            \2 Mounting and unmounting
+            \2 Free-space management
+            \2 Storage allocation
+            \2 Disk scheduling
+            \2 Partitioning
+            \2 Protection
+    \end{outline}
+\end{frame}
+
+% Slide 26
+\begin{frame}{I/O Subsystem}
+    \begin{outline}
+        \1 One purpose of OS is to hide peculiarities of hardware devices from the user
+        \1 I/O subsystem responsible for
+            \2 Memory management of I/O including buffering (storing data temporarily while it is being transferred), caching (storing parts of data in faster storage for performance), spooling (the overlapping of output of one job with input of other jobs)
+            \2 General device-driver interface
+            \2 Drivers for specific hardware devices
+    \end{outline}
+\end{frame}
+
+% Slide 27
+\begin{frame}{Virtualization}
+    \begin{outline}
+        \1 Allows operating systems to run applications within other OSes
+            \2 Vast and growing industry
+        \1 Emulation used when source CPU type different from target type (i.e. PowerPC to Intel x86)
+            \2 Generally slowest method
+            \2 When computer language not compiled to native code – Interpretation
+        \1 Virtualization – OS natively compiled for CPU, running guest OSes also natively compiled
+            \2 Consider VMware running WinXP guests, each running applications, all on native WinXP host OS
+            \2 VMM (Virtual Machine Manager) provides virtualization services
+    \end{outline}
+\end{frame}
+
+% Slide 28
+\begin{frame}{Virtualization (Detailed)}
+    \begin{outline}
+        \1 Virtualization is a technology that allows the creation of multiple simulated environments from a single physical hardware system
+        \1 Virtualization requires a hypervisor
+        \1 \textbf{Type 1 Hypervisor (Bare-Metal)}: Runs directly on the physical hardware and manages VMs.
+            \2 OS in this scenario is part of the hypervisor layer.
+            \2 No need for Host OS.
+            \2 Examples: VMware ESXi, Microsoft Hyper-V, Xen, KVM.
+        \1 \textbf{Type 2 Hypervisor (Hosted)}: Runs on a host operating system (Host OS), which then runs VMs as applications.
+            \2 Host OS manages hardware resources.
+            \2 Examples: VMware Workstation, Oracle VM VirtualBox, Microsoft Virtual PC, QEMU.
+    \end{outline}
+\end{frame}
+
+% Slide 29
+\begin{frame}{Computing Environments - Virtualization}
+    \begin{center}
+        \textit{[Diagram of Virtualization Environments]}
+    \end{center}
+\end{frame}
+
+% Slide 30
+\begin{frame}{Computer-System Architecture}
+    \begin{outline}
+        \1 Most systems use a single general-purpose processor
+            \2 Most systems have special-purpose processors as well
+        \1 Multiprocessors systems growing in use and importance
+            \2 Also known as parallel systems, tightly-coupled systems
+            \2 Advantages include:
+                \3 1. Increased throughput
+                \3 2. Economy of scale
+                \3 3. Increased reliability – graceful degradation or fault tolerance
+            \2 Two types:
+                \3 1. Asymmetric Multiprocessing – each processor is assigned a specific task.
+                \3 2. Symmetric Multiprocessing – each processor performs all tasks
+    \end{outline}
+\end{frame}
+
+% Slide 31
+\begin{frame}{Kernel Data Structures}
+    \begin{outline}
+        \1 The kernel data structures are very important as they store data about the current state of the system.
+        \1 For example, if a new process is created in the system, a kernel data structure is created that contains the details about the process.
+        \1 Most of the kernel data structures are only accessible by the kernel and its subsystems.
+        \1 They may contain data as well as pointers to other data structures.
+    \end{outline}
+\end{frame}
+
+% Slide 32
+\begin{frame}{Kernel Data Structures (List)}
+    \begin{outline}
+        \1 Many similar to standard programming data structures
+        \1 Singly linked list
+        \1 Doubly linked list
+        \1 Circular linked list
+    \end{outline}
+\end{frame}
+
+% Slide 33
+\begin{frame}{Free and Open-Source Operating Systems}
+    \begin{outline}
+        \1 Operating systems made available in source-code format rather than just binary closed-source and proprietary
+        \1 Counter to the copy protection and Digital Rights Management (DRM) movement
+        \1 Started by Free Software Foundation (FSF), which has “copyleft” GNU Public License (GPL)
+            \2 Free software and open-source software are two different ideas championed by different groups of people
+        \1 Examples include GNU/Linux and BSD UNIX (including core of Mac OS X), and many more
+        \1 Can use VMM like VMware Player (Free on Windows), VirtualBox (open source and free on many platforms)
+            \2 Use to run guest operating systems for exploration
+    \end{outline}
+\end{frame}
+
+\end{document}

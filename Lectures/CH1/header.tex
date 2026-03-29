@@ -1,0 +1,173 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage{outlines}
+\usepackage{amsfonts}
+\usepackage{pgfplots}
+\usepackage{graphicx}
+\usepackage{algorithm}
+\usepackage[]{algorithmicx}
+%\usepackage[ruled,vlined]{algorithm2e}
+\usepackage{algpseudocode}
+\usepackage{amsmath,amsthm,amssymb,latexsym,amsfonts}
+\usepackage{outlines}
+\usepackage{tikz}
+\usepackage{multicol}
+\usepackage{upquote}
+\usepackage{courier}
+\setbeamertemplate{caption}[numbered]
+
+%% If the slides have sections, they would be in the header
+\useoutertheme{infolines}
+\useoutertheme[footline=authortitle,subsection=false]{miniframes}
+
+%% Set a color theme
+%\usecolortheme{dolphin}
+
+%Use that beautiful LaTeX font because I don't like Beamer's default font
+\usefonttheme{serif} % default family is serif
+
+% The following applies a pause between items
+%\beamerdefaultoverlayspecification{<+->}
+
+%Original theme created by Steven V. Miller
+% Current format is by Adil Alsuhaim
+
+\setbeamertemplate{headline}{%
+\begin{beamercolorbox}[colsep=1.5pt]{upper separation line head}
+\end{beamercolorbox}
+\begin{beamercolorbox}{section in head/foot}
+    \vskip2pt\insertsectionnavigationhorizontal{\paperwidth}{}{\hskip0pt plus1filll}\vskip2pt
+\end{beamercolorbox}%
+\begin{beamercolorbox}[ht=10pt]{subsection in head/foot}%
+    \vskip2pt\insertsubsectionnavigationhorizontal{\paperwidth}{}{\hskip0pt plus1filll}\vskip2pt
+\end{beamercolorbox}%
+\begin{beamercolorbox}[colsep=1.5pt]{lower separation line head}
+\end{beamercolorbox}
+}
+
+
+
+% Next line removes navigation symbols
+%\setbeamertemplate{navigation symbols}{}
+
+% College name
+\institute{Computer Science Department}
+%% Clemson Logo displayed in the title page after title and author name
+\titlegraphic{\includegraphics[width=0.3\paperwidth]{tabuk_theme/tabuk-full-logo.pdf}}
+
+%Dark Green: #135f2f
+%Darkish Gray: #777979
+%Gold: #b09934
+
+\definecolor{tabukdarkcolor}{HTML}{b09934}
+\definecolor{tabuklightcolor}{HTML}{135f2f}
+
+\setbeamertemplate{title page}[empty]
+
+\setbeamerfont{title}{size=\huge}
+\setbeamercolor{title}{fg=tabukdarkcolor,bg=white}
+
+
+\setbeamerfont{subtitle}{size=\small}
+
+\setbeamercovered{transparent}
+
+\makeatletter
+\setbeamertemplate{frametitle}
+{
+  \ifbeamercolorempty[bg]{frametitle}{}{\nointerlineskip}%
+  \@tempdima=\textwidth%
+  \advance\@tempdima by\beamer@leftmargin%
+  \advance\@tempdima by\beamer@rightmargin%
+  \begin{beamercolorbox}[sep=0.3cm,left,wd=\the\@tempdima]{frametitle}
+    \vbox{}\vskip-1ex%
+    \if@tempswa\else\csname beamer@fteleft\endcsname\fi%
+    {\strut\color{tabukdarkcolor}\bfseries\insertframetitle\strut\par%
+    {%
+      \ifx\insertframesubtitle\@empty%
+      \else%
+      {\usebeamerfont{framesubtitle}\usebeamercolor[tabukdarkcolor]{framesubtitle}\insertframesubtitle\strut\par}%
+      \fi
+    }%
+    \vskip-1.5ex%
+    \rule{\dimexpr\paperwidth-0.6cm\relax}{0.4pt}}
+    \if@tempswa\else\vskip-.3cm\fi% set inside beamercolorbox... evil here...
+  \end{beamercolorbox}%
+    %
+}
+\makeatother
+
+
+%\setbeamercolor{frametitle}{fg=white,bg=tabuklightcolor}
+%\setbeamertemplate{frametitle}{\color{tabukdarkcolor}\bfseries\insertframetitle\par\vskip-6pt\hrulefill}
+%\setbeamercolor{title}{fg=tabukdarkcolor,bg=white}
+%\setbeamercolor{title}{fg=white,bg=tabukdarkcolor!75}
+
+
+
+\setbeamercolor{local structure}{fg=tabukdarkcolor}
+\setbeamercolor{section in toc}{fg=tabukdarkcolor,bg=white}
+ \setbeamercolor{subsection in toc}{fg=tabuklightcolor,bg=white}
+\setbeamercolor{footline}{fg=tabukdarkcolor, bg=white}
+\setbeamercolor{item projected}{fg=tabukdarkcolor,bg=white}
+\setbeamertemplate{itemize item}{\color{tabukdarkcolor}$\bullet$}
+\setbeamertemplate{itemize item}{\includegraphics[width=3mm]{tabuk_theme/tabuk-small-logo.pdf}} %% Main bullets has Clemson Paw symbol
+
+%\setbeamercolor{frametitle}{fg=white,bg=tabuklightcolor!20}
+\setbeamercolor{section in head/foot}{fg=white, bg=tabuklightcolor}
+\setbeamercolor{author in head/foot}{fg=white, bg=tabuklightcolor}
+\setbeamercolor{date in head/foot}{fg=white, fg=tabuklightcolor}
+
+
+\setbeamertemplate{itemize subitem}{\color{tabukdarkcolor}\scriptsize{$\bullet$}}
+\let\Tiny=\tiny
+
+\AtBeginPart{}
+\AtBeginSection{}
+\AtBeginSubsection{}
+\AtBeginSubsubsection{}
+\setlength{\emergencystretch}{0em} % prevent overfull lines
+\setlength{\parskip}{0pt}
+
+%\defbeamertemplate*{footline}{my footline}
+%{
+%\ifnum \insertpagenumber=1
+
+%\leavevmode%
+%\hbox{%
+%\begin{beamercolorbox}[wd=\paperwidth,ht=.80ex,dp=1ex,center]{}%
+% empty environment to raise height
+%\end{beamercolorbox}}%
+%\vskip0pt%
+%\else
+
+%\hspace*{.5cm}\Tiny{%
+%\hspace*{50pt} \hfill\insertframenumber/\inserttotalframenumber\hspace*{.00cm} \\ \vspace*{5pt}}%
+%\fi
+%}
+
+\defbeamertemplate{footline}{centered page number}
+{%
+    \ifnum \insertpagenumber=1
+    \leavevmode
+    \hbox{%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=.80ex,dp=1ex,center]{}%
+    % empty environment to raise height
+    \end{beamercolorbox}}%
+    \vskip0pt%
+    \else
+    \hspace*{\fill}%
+    \usebeamercolor[fg]{page number in head/foot}%
+    \usebeamerfont{page number in head/foot}%
+    \insertpagenumber\, of \,\insertpresentationendpage%
+    \hspace*{\fill}\vskip2pt%
+    \fi
+}
+\setbeamertemplate{footline}[centered page number]
+
+
+\title{CSC1304 - Chapter 1: Introduction}
+%\subtitle{}
+
+\author {Adil Alsuhaim}
+%\institute    {School of Computing \\ Clemson University}

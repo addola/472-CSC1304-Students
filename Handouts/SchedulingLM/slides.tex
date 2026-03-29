@@ -1,0 +1,262 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+\usefonttheme{serif}
+
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{array}
+
+\title[CSC 1304: Chapter 5]{Chapter 5: CPU Scheduling - Full Guide}
+\subtitle{Theory and Detailed Mathematical Calculations}
+\author[Dr. Adil Alsuhaim]{Dr. Adil Alsuhaim}
+\institute[University of Tabuk]{
+    Faculty of Computers \& Information Technology \\
+    Department of Computer Science \\
+    University of Tabuk
+}
+\date{Spring Semester 2026}
+
+\begin{document}
+
+% Slide 1: Title
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% Slide 2: Objectives
+\begin{frame}{Chapter Objectives}
+    \begin{itemize}
+        \item Describe various CPU scheduling algorithms.
+        \item Assess CPU scheduling algorithms based on scheduling criteria.
+        \item Explain issues related to multiprocessor and multicore scheduling.
+        \item Apply modeling and simulations to evaluate CPU scheduling algorithms.
+    \end{itemize}
+\end{frame}
+
+\section{Basic Concepts}
+\begin{frame}{Basic Concepts: The CPU-I/O Burst Cycle}
+    \begin{itemize}
+        \item \textbf{Maximum CPU Utilization:} Obtained via multiprogramming.
+        \item \textbf{Cycle:} Process execution consists of a cycle of CPU execution and I/O wait.
+        \item \textbf{CPU Burst:} The amount of time a process uses the CPU until it waits for input or is interrupted.
+        \item \textbf{Distribution:} Large number of short bursts; small number of longer bursts.
+        \item \textbf{Workloads:} 
+        \begin{itemize}
+            \item \textbf{I/O-bound:} Many short CPU intervals.
+            \item \textbf{CPU-bound:} Few very long CPU intervals.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{CPU Scheduler and Dispatcher}
+    \begin{itemize}
+        \item \textbf{Short-term Scheduler:} Selects from the ready queue for the next execution.
+        \item \textbf{Dispatcher:} Gives control of the CPU to the process selected by the scheduler.
+        \begin{itemize}
+            \item \textbf{Tasks:} Context switching, switching to user mode, jumping to the proper location to restart.
+        \end{itemize}
+        \item \textbf{Dispatch Latency:} The time it takes for the dispatcher to stop one process and start another running.
+    \end{itemize}
+\end{frame}
+
+\section{Scheduling Criteria}
+\begin{frame}{Scheduling Algorithm Optimization Criteria}
+    \begin{itemize}
+        \item \textbf{Maximize CPU Utilization:} Keep the CPU as busy as possible (minimize idle time).
+        \item \textbf{Maximize Throughput:} Number of processes completed per unit time.
+        \item \textbf{Minimize Turnaround Time (TAT):} Total time from submission until completion.
+        \item \textbf{Minimize Waiting Time (WT):} Total time spent waiting in the ready queue.
+        \item \textbf{Minimize Response Time (RT):} Time from submission until the \textit{first} response.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{The Mathematical Formulas}
+    \begin{block}{Calculations based on Completion Time (CT)}
+        \begin{itemize}
+            \item \textbf{Turnaround Time (TAT):} $CT - \text{Arrival Time (AT)}$
+            \item \textbf{Waiting Time (WT):} $TAT - \text{Burst Time (BT)}$
+            \item \textbf{Response Time (RT):} $\text{First CPU Start Time} - \text{Arrival Time (AT)}$
+        \end{itemize}
+    \end{block}
+    \vfill
+    \textit{Note: WT and RT are equal only if the process is not preempted and doesn't wait after starting.}
+\end{frame}
+
+\section{FCFS Scheduling}
+\begin{frame}{FCFS: Case I (Standard Arrival)}
+    \textbf{Logic:} CPU schedules the task that arrived earliest (Non-preemptive).
+    
+    \begin{table}
+    \centering
+    \begin{tabular}{|c|c|c|}
+    \hline
+    \textbf{Process} & \textbf{Arrival Time (AT)} & \textbf{Burst Time (BT)} \\ \hline
+    P1 & 0 & 8 \\ \hline
+    P2 & 1 & 4 \\ \hline
+    P3 & 2 & 9 \\ \hline
+    P4 & 3 & 5 \\ \hline
+    \end{tabular}
+    \end{table}
+
+    \textbf{Gantt Chart:} P1(0-8), P2(8-12), P3(12-21), P4(21-26)
+    \vfill
+    \begin{itemize}
+        \item \textbf{Avg TAT:} $((8-0)+(12-1)+(21-2)+(26-3)) / 4 = (8+11+19+23)/4 = \mathbf{15.25}$
+        \item \textbf{Avg RT:} $(0+(8-1)+(12-2)+(21-3)) / 4 = (0+7+10+18)/4 = \mathbf{8.75}$
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{FCFS: Case II (Reversed Arrival)}
+    \begin{table}
+    \centering
+    \begin{tabular}{|c|c|c|}
+    \hline
+    \textbf{Process} & \textbf{Arrival Time (AT)} & \textbf{Burst Time (BT)} \\ \hline
+    P1 & 3 & 8 \\ \hline
+    P2 & 2 & 4 \\ \hline
+    P3 & 1 & 9 \\ \hline
+    P4 & 0 & 5 \\ \hline
+    \end{tabular}
+    \end{table}
+
+    \textbf{Gantt Chart:} P4(0-5), P3(5-14), P2(14-18), P1(18-26)
+    \vfill
+    \begin{itemize}
+        \item \textbf{Avg TAT:} $((5-0)+(14-1)+(18-2)+(26-3)) / 4 = (5+13+16+23)/4 = \mathbf{14.25}$
+        \item \textbf{Avg RT:} $(0+(5-1)+(14-2)+(18-3)) / 4 = (0+4+12+15)/4 = \mathbf{7.75}$
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Convoy Effect Demonstration}
+    \textbf{Example Data:} P1(AT:0, BT:50), P2(AT:1, BT:1), P3(AT:1, BT:2).
+    \vfill
+    \begin{table}
+    \centering
+    \scriptsize
+    \begin{tabular}{|c|c|c|c|c|}
+    \hline
+    \textbf{Process} & \textbf{Arrival Time (AT)} & \textbf{Burst Time (BT)} & \textbf{Turnaround (TAT)} & \textbf{Waiting Time (WT)} \\ \hline
+    P1 & 0 & 50 & 50 & 0 \\ \hline
+    P2 & 1 & 1 & 50 & 49 \\ \hline
+    P3 & 1 & 2 & 52 & 50 \\ \hline
+    \end{tabular}
+    \end{table}
+    \vfill
+    \textbf{Average Waiting Time:} $(0 + 49 + 50) / 3 = \mathbf{33}$
+    \vfill
+    \textit{Definition: Convoy Effect occurs when short processes wait behind a long process, reducing efficiency.}
+\end{frame}
+
+\section{SJF Scheduling}
+\begin{frame}{Shortest-Job-First (SJF) - Non-Preemptive}
+    \textbf{Logic:} CPU assigned to the process with the shortest next burst. Optimal for minimum Avg WT.
+    
+    \begin{table}
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+    \textbf{Process} & \textbf{Arrival Time (AT)} & \textbf{Burst Time (BT)} & \textbf{Completion Time (CT)} \\ \hline
+    P1 & 0 & 8 & 8 \\ \hline
+    P2 & 1 & 4 & 12 \\ \hline
+    P3 & 2 & 9 & 26 \\ \hline
+    P4 & 3 & 5 & 17 \\ \hline
+    \end{tabular}
+    \end{table}
+    
+    \textbf{Detailed TAT Work:} $((8-0)+(12-1)+(26-2)+(17-3)) / 4 = (8+11+24+14)/4 = \mathbf{14.25}$
+    \textbf{Detailed RT Work:} $(0+(8-1)+(17-2)+(12-3)) / 4 = (0+7+15+9)/4 = \mathbf{7.75}$
+\end{frame}
+
+\begin{frame}{Predicting Burst Length: Exponential Averaging}
+    \textbf{Formula:} $\tau_{n+1} = \alpha t_n + (1 - \alpha)\tau_n$
+    \begin{itemize}
+        \item $t_n$: Actual length of $n^{th}$ CPU burst.
+        \item $\tau_{n+1}$: Predicted value for next CPU burst.
+        \item $\alpha$: Commonly set to $1/2$.
+    \end{itemize}
+    \vfill
+    \textbf{Task:} Handled by the short-term scheduler to pick processes for SJF and SRTF algorithms.
+\end{frame}
+
+\section{SRTF Scheduling}
+\begin{frame}{Shortest-Remaining-Time-First (SRTF)}
+    \textbf{Logic:} Preemptive SJF. If a new process has a shorter burst than remaining time, preempt current process.
+    
+    \textbf{Gantt Chart (P1-P4 Data):} P1(0-1), P2(1-5), P4(5-10), P1(10-17), P3(17-26)
+    \vfill
+    \begin{block}{Average Waiting Time Calculation ($TAT - BT$)}
+        \begin{itemize}
+            \item \textbf{P1:} $(17-0) - 8 = 9$
+            \item \textbf{P2:} $(5-1) - 4 = 0$
+            \item \textbf{P4:} $(10-3) - 5 = 2$
+            \item \textbf{P3:} $(26-2) - 9 = 15$
+            \item \textbf{Avg WT:} $(9+0+2+15) / 4 = \mathbf{6.5}$
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\section{Round Robin}
+\begin{frame}{Round Robin (RR) with Quantum $q=4$}
+    \textbf{Logic:} Preemptive. Processes added to the end of the queue after quantum expiration.
+    \textbf{Gantt:} P1(0-4), P2(4-8), P3(8-12), P4(12-16), P1(16-20), P3(20-24), P4(24-25), P3(25-26)
+    
+    \begin{block}{Average Turnaround Time ($CT_{last} - AT$)}
+        \begin{itemize}
+            \item \textbf{P1:} $20-0=20$; \textbf{P2:} $8-1=7$; \textbf{P3:} $26-2=24$; \textbf{P4:} $25-3=22$
+            \item \textbf{Avg TAT:} $(20+7+24+22) / 4 = \mathbf{18.25}$
+        \end{itemize}
+    \end{block}
+    \begin{block}{Average Waiting Time ($TAT - BT$)}
+        \begin{itemize}
+            \item \textbf{Avg WT:} $((20-8)+(7-4)+(24-9)+(22-5))/4 = (12+3+15+17)/4 = \mathbf{11.75}$
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\section{Priority Scheduling}
+\begin{frame}{Non-Preemptive Priority Example}
+    \begin{table}
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|}
+    \hline
+    \textbf{Proc} & \textbf{Pri} & \textbf{AT} & \textbf{BT} & \textbf{CT} & \textbf{TAT ($CT-AT$)} & \textbf{WT ($TAT-BT$)} & \textbf{RT} \\ \hline
+    P1 & 3 & 0 & 8 & 8 & 8 & 0 & 0 \\ \hline
+    P5 & 2 & 5 & 6 & 14 & 9 & 3 & 3 \\ \hline
+    P7 & 1 & 10 & 1 & 15 & 5 & 4 & 4 \\ \hline
+    P2 & 4 & 1 & 2 & 17 & 16 & 14 & 14 \\ \hline
+    P3 & 4 & 3 & 4 & 21 & 18 & 14 & 14 \\ \hline
+    P4 & 5 & 4 & 1 & 22 & 18 & 17 & 17 \\ \hline
+    P6 & 6 & 6 & 5 & 27 & 21 & 16 & 16 \\ \hline
+    \end{tabular}
+    \end{table}
+    \textbf{Averages:} TAT = $95/7 = \mathbf{13.6}$ \quad WT = $68/7 = \mathbf{9.7}$
+\end{frame}
+
+\section{Advanced Topics}
+\begin{frame}{Multilevel Feedback Queue}
+    \begin{itemize}
+        \item \textbf{Logic:} Processes can move between queues (Aging).
+        \item \textbf{Example (Q0, Q1, Q2):}
+        \begin{itemize}
+            \item \textbf{Q0:} RR with $q=8$ ms.
+            \item \textbf{Q1:} RR with $q=16$ ms.
+            \item \textbf{Q2:} FCFS.
+        \end{itemize}
+        \item \textbf{Path:} If a job doesn't finish in Q0's 8ms, it is moved to Q1. If it still doesn't finish in 16ms, it is moved to Q2.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Multi-Processor Scheduling}
+    \begin{itemize}
+        \item \textbf{Asymmetric Multiprocessing:} One processor handles scheduling; others execute code.
+        \item \textbf{Symmetric Multiprocessing (SMP):} Each processor is self-scheduling.
+        \item \textbf{Load Balancing:} 
+        \begin{itemize}
+            \item \textbf{Push migration:} Periodic task pushes tasks from overloaded CPU to others.
+            \item \textbf{Pull migration:} Idle processor pulls tasks from a busy processor.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\end{document}

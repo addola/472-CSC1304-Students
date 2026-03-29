@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+\title{\textbf{Operating Systems: FCFS Scheduling Handout}}
+\author{Course Supplement: CPU Scheduling Analysis}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction to First-Come, First-Served (FCFS)}
+The FCFS algorithm is the simplest scheduling policy. The CPU is allocated to processes in the order they arrive in the ready queue. This is a \textbf{non-preemptive} algorithm, meaning once a process starts, it holds the CPU until it completes its burst.
+
+\section{Problem Data}
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\textbf{Process} & \textbf{Arrival Time (AT)} & \textbf{Burst Time (BT)} \\ \midrule
+P1 & 2 & 2 \\
+P2 & 0 & 1 \\
+P3 & 2 & 3 \\
+P4 & 3 & 5 \\
+P5 & 4 & 4 \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Execution Timeline (Gantt Chart)}
+
+\begin{itemize}
+    \item \textbf{0--1}: P2 executes.
+    \item \textbf{1--2}: \textbf{Idle Time.} The CPU is waiting; P1 and P3 haven't arrived yet.
+    \item \textbf{2--4}: P1 executes.
+    \item \textbf{4--7}: P3 executes.
+    \item \textbf{7--12}: P4 executes.
+    \item \textbf{12--16}: P5 executes.
+\end{itemize}
+
+\section{Detailed Calculations}
+\begin{enumerate}
+    \item \textbf{Turnaround Time (TAT):} $CT - AT$
+    \item \textbf{Waiting Time (WT):} $TAT - BT$
+    \item \textbf{Response Time (RT):} $Time\_Started - AT$
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Process} & \textbf{CT} & \textbf{AT} & \textbf{TAT} & \textbf{WT} & \textbf{RT} \\ \midrule
+P1 & 4 & 2 & 2 & 0 & 0 \\
+P2 & 1 & 0 & 1 & 0 & 0 \\
+P3 & 7 & 2 & 5 & 2 & 2 \\
+P4 & 12 & 3 & 9 & 4 & 4 \\
+P5 & 16 & 4 & 12 & 8 & 8 \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Final Performance Averages}
+\begin{itemize}
+    \item \textbf{Average TAT:} $29 / 5 = 5.8$
+    \item \textbf{Average WT:} $14 / 5 = 2.8$
+    \item \textbf{Average RT:} $14 / 5 = 2.8$
+\end{itemize}
+
+\end{document}

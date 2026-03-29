@@ -1,0 +1,179 @@
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+
+% --- Syntax Highlighting Colors ---
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstset{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2,
+    frame=single
+}
+
+\begin{document}
+
+\section*{Source Code Repository: CSC 1304 - Operating Systems}
+This document contains the source code files for the synchronization and threading demonstrations.
+
+\subsection*{1. mutex\_demo.c (C)}
+\begin{lstlisting}[language=C]
+// --- FROM mutex_demo.c ---
+#include <stdio.h>
+#include <stdlib.h>
+#include <pthread.h>
+
+#define NUM_THREADS 5
+#define INCREMENTS_PER_THREAD 100000
+
+int counter = 0;
+pthread_mutex_t lock;
+
+void* increment_unsafe(void* arg) {
+    for (int i = 0; i < INCREMENTS_PER_THREAD; i++) {
+        counter++;
+    }
+    return NULL;
+}
+
+void* increment_safe(void* arg) {
+    for (int i = 0; i < INCREMENTS_PER_THREAD; i++) {
+        pthread_mutex_lock(&lock);
+        counter++;
+        pthread_mutex_unlock(&lock);
+    }
+    return NULL;
+}
+\end{lstlisting}
+
+\newpage
+\subsection*{2. MutexDemo.java (Java)}
+\begin{lstlisting}[language=Java]
+// --- FROM MutexDemo.java ---
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+
+class Counter {
+    private int count = 0;
+    public void incrementUnsafe() { count++; }
+    public synchronized void incrementSafe() { count++; }
+    public int getCount() { return this.count; }
+}
+
+public class MutexDemo {
+    private static final int NUM_THREADS = 10;
+    private static final int INCREMENTS_PER_THREAD = 10000;
+}
+\end{lstlisting}
+
+\subsection*{3. pool\_demo.c (C)}
+\begin{lstlisting}[language=C]
+// --- FROM pool_demo.c ---
+#define NUM_TASKS 50000
+#define POOL_SIZE 4
+
+int tasks_remaining = NUM_TASKS;
+pthread_mutex_init(&lock, NULL);
+
+void* worker_thread(void* arg) {
+    while (1) {
+        pthread_mutex_lock(&lock);
+        if (tasks_remaining > 0) {
+            tasks_remaining--;
+            pthread_mutex_unlock(&lock);
+            perform_task();
+        } else {
+            pthread_mutex_unlock(&lock);
+            break;
+        }
+    }
+}
+\end{lstlisting}
+
+\subsection*{4. pymutex\_example.py (Python)}
+\begin{lstlisting}[language=Python]
+# --- FROM pymutex_example.py ---
+import threading
+import time
+
+lock = threading.Lock()
+
+def increment_unsafe():
+    global counter
+    for _ in range(INCREMENTS):
+        current_val = counter
+        counter = current_val + 1
+
+def increment_safe():
+    global counter
+    for _ in range(INCREMENTS):
+        with lock:
+            current_val = counter
+            counter = current_val + 1
+\end{lstlisting}
+
+\subsection*{5. pythread\_pool.py (Python)}
+\begin{lstlisting}[language=Python]
+# --- FROM pythread_pool.py ---
+from concurrent.futures import ThreadPoolExecutor
+
+def run_thread_pool():
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        for _ in range(NUM_TASKS):
+            executor.submit(tiny_task)
+\end{lstlisting}
+
+\subsection*{6. ThreadPoolDemo.java (Java)}
+\begin{lstlisting}[language=Java]
+// --- FROM ThreadPoolDemo.java ---
+public class ThreadPoolDemo {
+    private static final int NUM_TASKS = 10000;
+    private static final int THREADS_IN_POOL = 20;
+
+    public static void main(String[] args) {
+        ExecutorService pool = Executors.newFixedThreadPool(THREADS_IN_POOL);
+        for (int i = 0; i < NUM_TASKS; i++) {
+            pool.submit(ThreadPoolDemo::performTask);
+        }
+    }
+}
+\end{lstlisting}
+
+\subsection*{7. threads\_vs\_process.py (Python)}
+\begin{lstlisting}[language=Python]
+# --- FROM threads_vs_process.py ---
+import threading
+import multiprocessing
+
+def run_threads():
+    threads = [threading.Thread(target=do_nothing) for _ in range(NUM_WORKERS)]
+    for t in threads: t.start()
+    for t in threads: t.join()
+
+def run_processes():
+    procs = [multiprocessing.Process(target=do_nothing) for _ in range(NUM_WORKERS)]
+    for p in procs: p.start()
+    for p in procs: p.join()
+\end{lstlisting}
+
+\end{document}

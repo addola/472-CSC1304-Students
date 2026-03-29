@@ -1,0 +1,110 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry} % Sets 1-inch margins on all sides
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{xcolor}
+
+% --- Code Highlighting Setup ---
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{backcolour}{rgb}{0.98,0.98,0.95}
+\lstset{
+    backgroundcolor=\color{backcolour},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!60!black},
+    numbers=left,
+    numberstyle=\tiny\color{codegray},
+    frame=single,
+    showstringspaces=false
+}
+
+\begin{document}
+
+% --- INSTITUTIONAL HEADER ---
+\begin{center}
+    \textbf{\Large University of Tabuk} \\
+    \textbf{Faculty of Computers \& Information Technology} \\
+    Department of Computer Science \\
+    \vspace{0.4cm}
+    \hrule
+    \vspace{0.4cm}
+    \textbf{CSC 1304 -- Operating Systems} \\
+    Spring Semester 2026 (Term 472) \\
+    \vspace{0.2cm}
+    \textbf{Homework Assignment: Processes and Threads} \\
+    Instructor: Dr. Adil A. Alsuhaim
+    \vspace{0.4cm}
+    \hrule
+\end{center}
+
+\vspace{0.5cm}
+\noindent \textbf{Student Name:} \hrulefill \\
+\textbf{Student ID:} \hrulefill \hfill \textbf{Date:} \hrulefill
+\vspace{0.8cm}
+
+% --- INSTRUCTIONS ---
+\section*{General Instructions}
+This assignment explores the practical and theoretical aspects of Process and Thread management. You are provided with source code in three languages: \textbf{Java, Python, and C}. You may choose \textbf{any one} of these languages to complete the practical parts. 
+
+% --- PROBLEM 1 ---
+\section*{Problem 1: Race Conditions and Synchronization}
+\textbf{Objective:} Observe how concurrent access to shared data leads to inconsistency and learn how to apply Mutual Exclusion.
+
+\noindent \textbf{Files:} \texttt{MutexDemo.java}, \texttt{pymutex\_example.py}, or \texttt{mutex\_demo.c}.
+
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Observation:} Run the "Unsafe" test in your chosen language. 
+    \begin{itemize}
+        \item Compare the \textit{Expected} total result with the \textit{Actual} result obtained. 
+        \item Why does the program fail to reach the expected count? Explain the "Race Condition" in terms of the \textbf{Load-Modify-Store} cycle discussed in Chapter 3.
+    \end{itemize}
+
+
+
+    \item \textbf{Coding Task (The Fix):} Identify the section of the code labeled \texttt{incrementUnsafe} (or equivalent). Currently, this section allows multiple threads to access the counter simultaneously. 
+    
+    \textbf{Your Task:} Modify this specific section of the code to ensure mutual exclusion so that only one thread can increment the counter at a time.
+    \begin{itemize}
+        \item If using \textbf{Java}: Use the \texttt{synchronized} keyword.
+        \item If using \textbf{Python}: Use the \texttt{threading.Lock()} object.
+        \item If using \textbf{C}: Use \texttt{pthread\_mutex\_lock} and \texttt{unlock}.
+    \end{itemize}
+    \textit{Show your modified code snippet in your report.}
+
+    \item \textbf{Critical Section:} Based on your modification, define what a "Critical Section" is. Why is it a best practice to keep the code inside the critical section as short as possible?
+\end{enumerate}
+
+% --- PROBLEM 2 ---
+\section*{Problem 2: Implicit Threading and Resource Overhead}
+\textbf{Objective:} Analyze the performance difference between manual thread management and Thread Pools.
+
+\noindent \textbf{Files:} \texttt{ThreadPoolDemo.java}, \texttt{pythread\_pool.py}, or \texttt{pool\_demo.c}.
+
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Performance Benchmark:} Execute the provided benchmark script which compares "Thread-per-task" against a "Thread Pool."
+    \begin{itemize}
+        \item Record the execution times for both methods.
+        \item Which approach was more efficient? Briefly explain why based on the cost of thread creation vs. thread reuse.
+    \end{itemize}
+
+
+
+    \item \textbf{Theoretical Limits:} According to Chapter 4, process creation is "heavy-weight." While threads are "light-weight," creating thousands of them still consumes resources. 
+    List \textbf{three advantages} of using a Thread Pool as described in your textbook.
+
+    \item \textbf{Concurrency vs. Parallelism:} If this code is executed on a single-core CPU, can the threads run in \textit{parallel}? Distinguish between these two terms as they relate to the CPU scheduler.
+\end{enumerate}
+
+\vspace{1cm}
+% --- SUBMISSION ---
+\section*{Submission Guidelines}
+\begin{itemize}
+    \item Submit your answers in a PDF file.
+    \item Include screenshots of your output showing the "Success/Failure" messages from your code runs.
+    \item \textbf{Deadline:} Please check the LMS for the submission cutoff date.
+\end{itemize}
+
+\end{document}
